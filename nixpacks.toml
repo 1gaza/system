@@ -1,0 +1,19 @@
+# ============================================
+# Nixpacks Configuration for Railway
+# ============================================
+
+[phases.setup]
+# تثبيت ffmpeg و python3 و yt-dlp قبل تثبيت حزم Node.js
+nixPkgs = ["ffmpeg", "python3", "yt-dlp", "nodejs_20"]
+
+[phases.install]
+# تثبيت حزم npm (express, ws)
+cmds = ["npm install"]
+
+[phases.build]
+# لا يوجد أمر بناء مطلوب لـ Node.js العادي
+cmds = []
+
+[start]
+# الأمر الذي سيشغل السيرفر
+cmd = "node index.js"
